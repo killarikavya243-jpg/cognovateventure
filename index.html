@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoftSkill AI | Unlock Your Potential, Master 21st-Century Skills</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Lucide Icons --><script type="module" src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <!-- Load Inter Font --><link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /* Custom Styles for Neon Glow Effect */
+        :root {
+            --neon-blue: #00ffff;
+            --neon-yellow: #ffff00;
+            /* Deep, dark background for high contrast glow */
+            --dark-bg: #03041a; 
+            --card-bg: #0e1235;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark-bg);
+            color: #e6e6e6;
+            overflow-x: hidden;
+        }
+
+        .neon-text {
+            color: var(--neon-blue);
+            text-shadow: 0 0 5px var(--neon-blue), 0 0 10px var(--neon-blue);
+        }
+
+        .neon-border {
+            border: 1px solid var(--neon-blue);
+            box-shadow: 0 0 8px var(--neon-blue);
+        }
+
+        .neon-button {
+            background-color: var(--neon-blue);
+            color: #000;
+            box-shadow: 0 0 10px var(--neon-blue), 0 0 20px rgba(0, 255, 255, 0.5);
+            transition: all 0.3s ease;
+        }
+        .neon-button:hover {
+            box-shadow: 0 0 15px var(--neon-blue), 0 0 30px rgba(0, 255, 255, 0.8);
+            transform: translateY(-2px);
+        }
+
+        .neon-card {
+            background-color: var(--card-bg);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.1);
+        }
+
+        /* Chart Canvas Styles */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 200px;
+        }
+
+        /* Hero Background Effect */
+        .hero-bg-visual {
+            background-image: radial-gradient(circle at center, rgba(0, 255, 255, 0.15) 0%, transparent 60%), 
+                              url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><defs><pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M 80 0 L 0 0 0 80" fill="none" stroke="%230e1235" stroke-width="1"></path></pattern></defs><rect width="100%" height="100%" fill="url(%23grid)" /></svg>');
+            background-repeat: no-repeat;
+            background-position: center top;
+            background-size: cover;
+            position: absolute;
+            inset: 0;
+            opacity: 0.5;
+            z-index: 0;
+        }
+
+        /* Pricing images specific styles */
+        .pricing-image {
+            filter: brightness(0.7) contrast(1.2); /* Darken and add contrast */
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3); /* Cyan glow */
+            border-radius: 1.5rem; /* Rounded corners for consistency */
+        }
+        .pricing-image-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, var(--dark-bg) 0%, transparent 50%, transparent 100%);
+            opacity: 0.7;
+            border-radius: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation --><header class="sticky top-0 z-50 bg-[--dark-bg]/90 backdrop-blur-sm shadow-lg border-b border-cyan-900/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <!-- Cognovate Logo --><img src="logoofventure.jpg" alt="Cognovate Logo" class="h-8 w-auto"> 
+                <div class="text-2xl font-bold">
+                    <span class="neon-text">SoftSkill</span> AI
+                </div>
+            </div>
+            <nav class="hidden md:flex space-x-8 text-sm font-medium">
+                <a href="#features" class="hover:text-cyan-400 transition duration-150">Features</a>
+                <a href="#skills" class="hover:text-cyan-400 transition duration-150">Skills Mastery</a>
+                <a href="#dashboard" class="hover:text-cyan-400 transition duration-150">Dashboard</a>
+                <a href="#pricing" class="hover:text-cyan-400 transition duration-150">Pricing</a>
+            </nav>
+            <button onclick="document.getElementById('login-modal').classList.remove('hidden')" class="neon-button px-4 py-2 rounded-lg text-sm font-semibold">
+                Login / Sign Up
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section --><section class="relative pt-24 pb-32 text-center overflow-hidden">
+        <div class="hero-bg-visual"></div>
+        <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h1 class="text-5xl sm:text-7xl font-extrabold tracking-tight leading-tight">
+                <span class="neon-text">Unlock Your Potential.</span> <br class="hidden sm:inline"> Master 21st-Century Skills.
+            </h1>
+            <p class="mt-6 text-xl text-gray-400 max-w-3xl mx-auto">
+                Our **AI-powered personalized coaching** delivers real-time feedback and tailored learning paths to boost your job readiness and confidence—**the unique advantage over generic training.**
+            </p>
+            <div class="mt-10 flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                <a href="#pricing" class="neon-button px-8 py-3 rounded-xl text-lg font-bold">
+                    Start Free Trial Today
+                </a>
+                <button onclick="document.getElementById('contact-modal').classList.remove('hidden')" class="bg-transparent border border-gray-600 text-gray-100 hover:border-cyan-400 hover:text-cyan-400 px-8 py-3 rounded-xl text-lg font-bold transition duration-300">
+                    Book a Demo (B2B)
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section --><section id="features" class="py-20 bg-[--card-bg]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-extrabold text-center mb-16">
+                The <span class="neon-text">SoftSkill AI</span> Advantage
+            </h2>
+            <div class="grid md:grid-cols-3 gap-10">
+                
+                <!-- Feature 1: Personalized AI Coaching (Inspired by 1000258909.jpg) --><div class="neon-card p-6 rounded-xl shadow-2xl transform hover:scale-[1.02] transition duration-300">
+                    <div class="w-16 h-16 bg-cyan-800/50 rounded-full flex items-center justify-center mb-4 neon-border mx-auto">
+                        <i data-lucide="brain" class="text-cyan-400 w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-cyan-200 text-center">AI Coaching: Real-time Feedback</h3>
+                    <p class="text-gray-400 text-center">Get instant, objective analysis on communication, tone, and logic, adapting immediately to your performance.</p>
+                </div>
+
+                <!-- Feature 2: VR Teamwork Simulations (Inspired by 1000258909.jpg) --><div class="neon-card p-6 rounded-xl shadow-2xl transform hover:scale-[1.02] transition duration-300">
+                    <div class="w-16 h-16 bg-yellow-800/50 rounded-full flex items-center justify-center mb-4 neon-border mx-auto">
+                        <i data-lucide="vr-headset" class="text-yellow-400 w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-yellow-200 text-center">Immersive Simulations</h3>
+                    <p class="text-gray-400 text-center">Practice complex collaboration, leadership, and conflict resolution in high-fidelity virtual environments.</p>
+                </div>
+
+                <!-- Feature 3: Employer-Verified Digital Badges (Inspired by 1000258909.jpg) --><div class="neon-card p-6 rounded-xl shadow-2xl transform hover:scale-[1.02] transition duration-300">
+                    <div class="w-16 h-16 bg-green-800/50 rounded-full flex items-center justify-center mb-4 neon-border mx-auto">
+                        <i data-lucide="award" class="text-green-400 w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-green-200 text-center">Certified Digital Badges</h3>
+                    <p class="text-gray-400 text-center">Earn credentials that validate your skills and are recognized by employers for job readiness.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Mastery Section --><section id="skills" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-extrabold text-center mb-16">
+                Core <span class="neon-text">Soft Skills</span> Mastery
+            </h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6">
+                
+                <!-- Skill Card Template --><div class="neon-card p-4 rounded-xl text-center border-b-4 border-cyan-600/50 transform hover:bg-[#1f2937] transition duration-300">
+                    <i data-lucide="message-square" class="text-cyan-400 w-10 h-10 mx-auto mb-2"></i>
+                    <p class="text-sm font-semibold">Communication</p>
+                </div>
+                <div class="neon-card p-4 rounded-xl text-center border-b-4 border-yellow-600/50 transform hover:bg-[#1f2937] transition duration-300">
+                    <i data-lucide="users" class="text-yellow-400 w-10 h-10 mx-auto mb-2"></i>
+                    <p class="text-sm font-semibold">Teamwork</p>
+                </div>
+                <div class="neon-card p-4 rounded-xl text-center border-b-4 border-pink-600/50 transform hover:bg-[#1f2937] transition duration-300">
+                    <i data-lucide="lightbulb" class="text-pink-400 w-10 h-10 mx-auto mb-2"></i>
+                    <p class="text-sm font-semibold">Critical Thinking</p>
+                </div>
+                <div class="neon-card p-4 rounded-xl text-center border-b-4 border-lime-600/50 transform hover:bg-[#1f2937] transition duration-300">
+                    <i data-lucide="zap" class="text-lime-400 w-10 h-10 mx-auto mb-2"></i>
+                    <p class="text-sm font-semibold">Problem Solving</p>
+                </div>
+                <div class="neon-card p-4 rounded-xl text-center border-b-4 border-indigo-600/50 transform hover:bg-[#1f2937] transition duration-300">
+                    <i data-lucide="target" class="text-indigo-400 w-10 h-10 mx-auto mb-2"></i>
+                    <p class="text-sm font-semibold">Time Management</p>
+                </div>
+                <div class="neon-card p-4 rounded-xl text-center border-b-4 border-orange-600/50 transform hover:bg-[#1f2937] transition duration-300">
+                    <i data-lucide="smile" class="text-orange-400 w-10 h-10 mx-auto mb-2"></i>
+                    <p class="text-sm font-semibold">Emotional Int.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Dashboard Mockup (Visual/Chart Section) --><section id="dashboard" class="py-20 bg-[--dark-bg] border-t border-b border-cyan-900/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row gap-12 items-center">
+                <!-- Text Content --><div class="lg:w-1/2">
+                    <h3 class="text-4xl font-extrabold mb-4">
+                        Your <span class="neon-text">Live Progress</span> Dashboard
+                    </h3>
+                    <p class="text-gray-400 text-lg mb-6">
+                        Monitor your soft skill growth with **measurable, data-driven insights** updated in real-time after every AI coaching session. No more subjective guesswork—just clear, actionable data.
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i data-lucide="zap" class="w-6 h-6 text-cyan-400 mt-1 mr-3 flex-shrink-0"></i>
+                            <div>
+                                <h4 class="font-semibold text-white">Real-Time Score Updates</h4>
+                                <p class="text-gray-500 text-sm">Scores adjust immediately as you complete new modules and exercises.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-lucide="line-chart" class="w-6 h-6 text-yellow-400 mt-1 mr-3 flex-shrink-0"></i>
+                            <div>
+                                <h4 class="font-semibold text-white">Long-Term Growth Trends</h4>
+                                <p class="text-gray-500 text-sm">Visualize consistent improvement and identify areas needing focus.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-lucide="user-check" class="w-6 h-6 text-green-400 mt-1 mr-3 flex-shrink-0"></i>
+                            <div>
+                                <h4 class="font-semibold text-white">Goal-Oriented Benchmarking</h4>
+                                <p class="text-gray-500 text-sm">Compare your progress against career goals and peer group averages.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Dashboard Mockup (Inspired by 1000263533.png & 1000263532.png) --><div class="lg:w-1/2 w-full p-8 neon-card rounded-3xl border-2 border-cyan-500/30">
+                    <h4 class="text-2xl font-bold mb-6 text-center text-cyan-200">Personal Skill Performance (Live)</h4>
+                    
+                    <!-- Line Chart Mockup --><div class="mb-8 p-4 bg-gray-900/50 rounded-lg">
+                        <p class="text-sm font-semibold text-gray-400 mb-2">Confidence & Clarity Trend (Last 30 Days)</p>
+                        <div class="chart-container">
+                            <canvas id="lineChart" width="400" height="200"></canvas>
+                        </div>
+                    </div>
+                    
+                    <!-- Circular Charts Mockup (Soft Skills) --><div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+                        <div class="flex flex-col items-center">
+                            <div class="w-20 h-20 relative">
+                                <canvas id="chart1" class="absolute inset-0"></canvas>
+                                <div class="absolute inset-0 flex items-center justify-center text-lg font-bold text-cyan-400">92%</div>
+                            </div>
+                            <p class="text-sm mt-2 text-gray-400 font-semibold">Communication</p>
+                        </div>
+
+                        <div class="flex flex-col items-center">
+                            <div class="w-20 h-20 relative">
+                                <canvas id="chart2" class="absolute inset-0"></canvas>
+                                <div class="absolute inset-0 flex items-center justify-center text-lg font-bold text-yellow-400">85%</div>
+                            </div>
+                            <p class="text-sm mt-2 text-gray-400 font-semibold">Crit. Thinking</p>
+                        </div>
+                        
+                        <div class="flex flex-col items-center">
+                            <div class="w-20 h-20 relative">
+                                <canvas id="chart3" class="absolute inset-0"></canvas>
+                                <div class="absolute inset-0 flex items-center justify-center text-lg font-bold text-pink-400">70%</div>
+                            </div>
+                            <p class="text-sm mt-2 text-gray-400 font-semibold">Teamwork</p>
+                        </div>
+                        
+                        <div class="flex flex-col items-center">
+                            <div class="w-20 h-20 relative">
+                                <canvas id="chart4" class="absolute inset-0"></canvas>
+                                <div class="absolute inset-0 flex items-center justify-center text-lg font-bold text-lime-400">60%</div>
+                            </div>
+                            <p class="text-sm mt-2 text-gray-400 font-semibold">Leadership</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section --><section id="pricing" class="py-20 bg-[--card-bg]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl font-extrabold mb-12">
+                Simple, <span class="neon-text">Transparent Pricing</span>
+            </h2>
+            <div class="flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-12">
+                <!-- Image for students/young professionals (Left) --><div class="relative w-full lg:w-1/4 max-w-sm overflow-hidden rounded-3xl hidden md:block">
+                    <img src="left0fsimple,transparent.png" alt="Students learning soft skills" class="w-full h-full object-cover pricing-image">
+                    <div class="pricing-image-overlay"></div>
+                </div>
+
+                <!-- Pricing Card --><div class="max-w-md mx-auto neon-card p-10 rounded-3xl transform scale-100 hover:scale-[1.05] transition duration-500 border-2 border-cyan-500/50">
+                    <h3 class="text-3xl font-bold mb-4 text-cyan-300">Professional Annual Plan</h3>
+                    <p class="text-6xl font-extrabold mb-2">
+                        <span class="text-xl align-top">₹</span>5000<span class="text-lg font-normal text-gray-400">/year</span>
+                    </p>
+                    <p class="text-gray-400 mb-8">Access personalized coaching at the cost of a coffee a week.</p>
+                    <ul class="text-left space-y-3 mb-10 text-gray-300">
+                        <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 text-cyan-400 mr-2"></i>Unlimited AI Coaching Sessions</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 text-cyan-400 mr-2"></i>Full Real-Time Dashboard Access</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 text-cyan-400 mr-2"></i>VR Simulation Access (Basic)</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 text-cyan-400 mr-2"></i>Certified Digital Badge Eligibility</li>
+                    </ul>
+                    <a href="#" class="neon-button px-8 py-4 w-full rounded-xl text-xl font-bold inline-block">
+                        Get Started Now
+                    </a>
+                </div>
+
+                <!-- Image for working professionals (Right) --><div class="relative w-full lg:w-1/4 max-w-sm overflow-hidden rounded-3xl hidden md:block">
+                    <img src="rightofsimple,transparent.png" alt="Professionals collaborating in office" class="w-full h-full object-cover pricing-image">
+                    <div class="pricing-image-overlay"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer --><footer class="py-12 border-t border-cyan-900/50 bg-[--dark-bg]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:text-left sm:flex justify-between items-center">
+            <div class="mb-4 sm:mb-0">
+                <p class="text-xl font-bold mb-1">
+                    <span class="neon-text">SoftSkill</span> AI <span class="text-sm text-gray-500">(A Cognovate Venture)</span>
+                </p>
+                <p class="text-gray-500 text-sm">Transforming soft skills for the future of work.</p>
+            </div>
+            <div class="space-y-2 sm:space-y-0 sm:space-x-8 text-sm">
+                <div class="text-gray-400 font-semibold mb-2 sm:mb-0">Contact Us:</div>
+                <p class="text-gray-500">Email: <a href="mailto:info@cognovate.ai" class="hover:text-cyan-400 transition">info@cognovate.ai</a></p>
+                <p class="text-gray-500">Phone: +91 98765 43210</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals --><!-- Login Modal (Inspired by 1000263532.png) --><div id="login-modal" class="fixed inset-0 z-[100] bg-black bg-opacity-80 hidden flex items-center justify-center p-4" onclick="if(event.target.id === 'login-modal') this.classList.add('hidden')">
+        <div class="neon-card p-8 w-full max-w-sm rounded-xl shadow-2xl">
+            <h3 class="text-2xl font-bold text-center mb-6 neon-text">Login to SoftSkill AI</h3>
+            <form>
+                <div class="mb-4">
+                    <label for="email" class="block text-sm font-medium text-gray-400 mb-1">Email</label>
+                    <input type="email" id="email" class="w-full p-3 rounded-lg bg-gray-800 border border-gray-700 focus:ring-cyan-500 focus:border-cyan-500" placeholder="your@email.com" required>
+                </div>
+                <div class="mb-6">
+                    <label for="password" class="block text-sm font-medium text-gray-400 mb-1">Password</label>
+                    <input type="password" id="password" class="w-full p-3 rounded-lg bg-gray-800 border border-gray-700 focus:ring-cyan-500 focus:border-cyan-500" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="neon-button w-full py-3 rounded-lg font-bold text-lg">Log In</button>
+                <p class="text-center text-sm mt-4 text-gray-500">
+                    <a href="#" class="hover:text-cyan-400">Forgot Password?</a> | 
+                    <a href="#" class="hover:text-cyan-400">Create Account</a>
+                </p>
+                <div class="mt-6 flex justify-center space-x-4">
+                    <div class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center cursor-pointer hover:bg-cyan-500 transition">
+                        <i data-lucide="mail" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <!-- Google Icon SVG for visual coherence --><div class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center cursor-pointer hover:bg-cyan-500 transition">
+                        <svg class="w-5 h-5 text-white" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill="#FFC107" d="M38 24c0-2.42-0.2-4.75-0.59-7H24v7h7.84a8.47 8.47 0 01-3.69 5.56v4.54h5.83A20 20 0 0038 24z"/><path fill="#4CAF50" d="M24 38c6.63 0 12.26-2.18 16.35-5.94l-5.83-4.54c-1.6 1.07-3.66 1.74-5.52 1.74-4.66 0-8.62-3.15-10.04-7.4h-6.08v4.71c3.08 6.06 10 10.15 16.08 10.15z"/><path fill="#1976D2" d="M13.96 26.66c-0.21-0.63-0.33-1.32-0.33-2.01s0.12-1.38 0.33-2.01V17.94h-6.08c-0.78 1.48-1.22 3.16-1.22 4.96s0.44 3.48 1.22 4.96l6.08-4.71z"/><path fill="#F44336" d="M24 12c3.27 0 6.23 1.18 8.54 3.45l5.12-5.12C33.26 3.19 28.6 0 24 0c-6.08 0-11.75 4.09-15.34 10.15l6.08 4.71C15.38 15.15 19.34 12 24 12z"/></svg>
+                    </div>
+                    <div class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center cursor-pointer hover:bg-cyan-500 transition">
+                        <i data-lucide="facebook" class="w-5 h-5 text-white fill-white"></i>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Contact Modal --><div id="contact-modal" class="fixed inset-0 z-[100] bg-black bg-opacity-80 hidden flex items-center justify-center p-4" onclick="if(event.target.id === 'contact-modal') this.classList.add('hidden')">
+        <div class="neon-card p-8 w-full max-w-lg rounded-xl shadow-2xl">
+            <h3 class="text-2xl font-bold text-center mb-6 neon-text">Book a Demo with SoftSkill AI</h3>
+            <p class="text-center text-gray-400 mb-6">Let us show you how our AI can transform your team's soft skills.</p>
+            <form>
+                <div class="mb-4">
+                    <label for="contact-name" class="block text-sm font-medium text-gray-400 mb-1">Your Name</label>
+                    <input type="text" id="contact-name" class="w-full p-3 rounded-lg bg-gray-800 border border-gray-700 focus:ring-cyan-500 focus:border-cyan-500" placeholder="Full Name" required>
+                </div>
+                <div class="mb-4">
+                    <label for="contact-org" class="block text-sm font-medium text-gray-400 mb-1">Organization / Institution</label>
+                    <input type="text" id="contact-org" class="w-full p-3 rounded-lg bg-gray-800 border border-gray-700 focus:ring-cyan-500 focus:border-cyan-500" placeholder="Company or University" required>
+                </div>
+                <div class="mb-6">
+                    <label for="contact-email" class="block text-sm font-medium text-gray-400 mb-1">Email</label>
+                    <input type="email" id="contact-email" class="w-full p-3 rounded-lg bg-gray-800 border border-gray-700 focus:ring-cyan-500 focus:border-cyan-500" placeholder="your@work.com" required>
+                </div>
+                <button type="submit" class="neon-button w-full py-3 rounded-lg font-bold text-lg">Request Demo</button>
+            </form>
+        </div>
+    </div>
+
+
+    <script>
+        // Initialize Lucide Icons
+        if (typeof lucide !== 'undefined') {
+            lucide.createIcons();
+        }
+
+        // --- Mock Chart Drawing Functions (using Canvas API) ---
+
+        // Function to draw a line chart (Mockup for Activity Trend)
+        function drawLineChart() {
+            const canvas = document.getElementById('lineChart');
+            if (!canvas || !canvas.getContext) return;
+            
+            // Get parent dimensions for responsiveness
+            if (canvas.parentElement) {
+                canvas.width = canvas.parentElement.clientWidth;
+                canvas.height = canvas.parentElement.clientHeight > 0 ? canvas.parentElement.clientHeight : 200;
+            }
+
+            const ctx = canvas.getContext('2d');
+            
+            // Clear previous drawing
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Chart data (mock)
+            const data = [20, 45, 30, 70, 50, 95, 60]; 
+            const maxVal = 100;
+            const padding = 30; // Increased padding for labels
+            const width = canvas.width - padding * 2;
+            const height = canvas.height - padding * 2;
+            const stepX = width / (data.length - 1);
+
+            // Set styles
+            ctx.strokeStyle = '#00ffff'; // Neon Blue
+            ctx.fillStyle = '#00ffff';
+            ctx.lineWidth = 3;
+            ctx.lineJoin = 'round';
+            ctx.lineCap = 'round';
+            
+            // Draw Line
+            ctx.beginPath();
+            data.forEach((val, i) => {
+                const x = padding + i * stepX;
+                const y = padding + height * (1 - val / maxVal);
+                if (i === 0) {
+                    ctx.moveTo(x, y);
+                } else {
+                    ctx.lineTo(x, y);
+                }
+            });
+            ctx.stroke();
+
+            // Draw Points and Glow with Values
+            data.forEach((val, i) => {
+                const x = padding + i * stepX;
+                const y = padding + height * (1 - val / maxVal);
+                
+                // Draw circle point
+                ctx.beginPath();
+                ctx.arc(x, y, 4, 0, 2 * Math.PI);
+                ctx.fillStyle = '#00ffff'; 
+                ctx.shadowColor = '#00ffff';
+                ctx.shadowBlur = 10;
+                ctx.fill();
+                ctx.shadowBlur = 0; // Reset shadow
+
+                // Draw text value
+                ctx.fillStyle = '#E0F2F7'; // Light blueish white for text
+                ctx.font = '12px Inter';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'bottom';
+                // Position text slightly above the point
+                ctx.fillText(val, x, y - 8); 
+            });
+        }
+        
+        // Function to draw a single circular chart
+        function drawCircularChart(canvasId, percentage, color) {
+            const canvas = document.getElementById(canvasId);
+            if (!canvas || !canvas.getContext) return;
+            const ctx = canvas.getContext('2d');
+            
+            const minSize = 10; // Minimum size for a safe radius calculation
+            let size = Math.min(canvas.parentElement.clientWidth, 80); // Max size 80px
+            if (size < minSize) size = minSize; // Ensure minimum size
+            
+            if (canvas.width !== size || canvas.height !== size) {
+                canvas.width = size;
+                canvas.height = size;
+            }
+
+            const center = size / 2;
+            const lineWidth = 7; // Stroke width for the arc
+            const padding = 5; // Padding from edge to ensure round caps are visible
+            const radius = center - padding - (lineWidth / 2); 
+            
+            // Safety check for radius
+            if (radius <= 0) {
+                console.error(`Radius calculation failed for ${canvasId}. Size: ${size}, Radius: ${radius}`);
+                return; // Stop execution to prevent IndexSizeError
+            }
+
+            // Convert percentage to radians, starting at 12 o'clock (1.5 * Math.PI)
+            const startAngle = 1.5 * Math.PI;
+            const endAngle = (2 * Math.PI * percentage) / 100 + startAngle; 
+            
+            // Clear previous drawing
+            ctx.clearRect(0, 0, size, size);
+
+            // Draw background circle (track)
+            ctx.beginPath();
+            ctx.arc(center, center, radius, 0, 2 * Math.PI);
+            ctx.strokeStyle = '#374151'; // Dark gray track
+            ctx.lineWidth = lineWidth;
+            ctx.stroke();
+
+            // Draw progress arc with glow
+            ctx.beginPath();
+            ctx.arc(center, center, radius, startAngle, endAngle);
+            ctx.strokeStyle = color; 
+            ctx.lineWidth = lineWidth;
+            ctx.lineCap = 'round';
+            ctx.shadowColor = color;
+            ctx.shadowBlur = 10;
+            ctx.stroke();
+            ctx.shadowBlur = 0; // Reset shadow
+        }
+
+        // Function to initialize all charts
+        function initCharts() {
+            // Circular Charts (Matching soft skills and colors)
+            // Communication (Cyan)
+            drawCircularChart('chart1', 92, '#00ffff'); 
+            // Critical Thinking (Yellow)
+            drawCircularChart('chart2', 85, '#ffff00'); 
+            // Teamwork (Pink)
+            drawCircularChart('chart3', 70, '#ec4899'); 
+            // Leadership (Light Green/Lime)
+            drawCircularChart('chart4', 60, '#a7f3d0'); 
+            
+            // Line Chart
+            drawLineChart();
+        }
+
+        // Run charts when the window loads
+        window.onload = function() {
+            initCharts();
+            
+            // Re-draw charts on window resize to maintain responsiveness
+            window.addEventListener('resize', initCharts);
+        };
+    </script>
+</body>
+</html>
