@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="AI-powered personalized soft skills coaching to boost your career readiness and confidence with real-time feedback, progress tracking & tailored learning." />
+  <title>AI Soft Skills Coaching | Empower Your Career</title>
+  <style>
+    /* Basic Reset */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f5faff;
+      color: #0a3d62;
+      line-height: 1.6;
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    a {
+      color: #1e90ff;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    header {
+      background: #1e90ff;
+      color: white;
+      padding: 20px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+
+    nav a {
+      margin-left: 24px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px;
+      background: url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1470&q=80') no-repeat center/cover;
+      color: white;
+      text-align: center;
+      min-height: 600px;
+      position: relative;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(30, 144, 255, 0.75);
+      z-index: 0;
+      border-radius: 8px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+    }
+
+    .hero h2 {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .btn-primary {
+      background-color: #ffffff;
+      color: #1e90ff;
+      font-weight: 700;
+      padding: 12px 32px;
+      border-radius: 32px;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+    .btn-primary:hover {
+      background-color: #cce6ff;
+    }
+
+    .section {
+      max-width: 1100px;
+      margin: 50px auto;
+      padding: 0 20px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .feature-item {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(30, 144, 255, 0.15);
+      padding: 30px;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+    .feature-item:hover {
+      transform: translateY(-8px);
+    }
+
+    .feature-item h3 {
+      color: #1e90ff;
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+    }
+
+    .feature-item p {
+      color: #455a64;
+      font-size: 1rem;
+    }
+
+    .video-demo {
+      margin-top: 40px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    /* Interactive Chart Placeholder */
+    .chart-container {
+      margin-top: 50px;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(30, 144, 255, 0.15);
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .testimonials {
+      background: #e6f0ff;
+      border-radius: 12px;
+      padding: 50px 30px;
+      margin-top: 60px;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 6px 16px rgba(30, 144, 255, 0.1);
+    }
+
+    .testimonial-item {
+      margin-bottom: 30px;
+      font-style: italic;
+      color: #234075;
+    }
+
+    .testimonial-client {
+      font-weight: 700;
+      margin-top: 8px;
+      color: #0a3d62;
+    }
+
+    /* CTA Section */
+    .cta-section {
+      background: #1e90ff;
+      color: white;
+      padding: 50px 20px;
+      text-align: center;
+      border-radius: 12px;
+      margin: 60px 20px 40px;
+      box-shadow: 0 8px 24px rgba(30, 144, 255, 0.3);
+    }
+
+    .cta-section h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    .cta-btns {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 2px solid white;
+      color: white;
+      padding: 12px 28px;
+      border-radius: 30px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+    .btn-secondary:hover {
+      background-color: white;
+      color: #1e90ff;
+    }
+
+    /* Blog Section */
+    .blog-section {
+      max-width: 900px;
+      margin: 0 auto 80px auto;
+      padding: 0 20px;
+    }
+
+    .blog-section h2 {
+      color: #1e90ff;
+      margin-bottom: 20px;
+      font-weight: 700;
+      font-size: 2rem;
+      text-align: center;
+    }
+
+    .blog-posts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .blog-post {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(30, 144, 255, 0.1);
+      cursor: pointer;
+      transition: box-shadow 0.3s ease;
+    }
+    .blog-post:hover {
+      box-shadow: 0 8px 20px rgba(30, 144, 255, 0.2);
+    }
+
+    .blog-post h3 {
+      margin-bottom: 12px;
+      color: #0a3d62;
+      font-size: 1.25rem;
+    }
+    .blog-post p {
+      color: #455a64;
+      font-size: 0.95rem;
+    }
+
+    /* Footer */
+    footer {
+      background: #0a3d62;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h2 {
+        font-size: 2rem;
+      }
+      .blog-posts {
+        grid-template-columns: 1fr;
+      }
+      nav {
+        display: none;
+      }
+      .cta-btns {
+        flex-direction: column;
+      }
+      .cta-btns button {
+        width: 100%;
+        max-width: 280px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 tabindex="0">SoftSkillAI</h1>
+    <nav>
+      <a href="#features" tabindex="0">Features</a>
+      <a href="#demo" tabindex="0">Demo</a>
+      <a href="#testimonials" tabindex="0">Testimonials</a>
+      <a href="#blog" tabindex="0">Resources</a>
+      <a href="#contact" tabindex="0">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero" role="banner" aria-label="Hero section with mission and call to action">
+    <div class="hero-content">
+      <h2 tabindex="0">Unlock Your Potential with Personalized AI Soft Skills Coaching</h2>
+      <p tabindex="0">Boost your communication, teamwork, and critical thinking with AI-powered real-time feedback and tailored learning paths.</p>
+      <button class="btn-primary" onclick="document.getElementById('signup').scrollIntoView({behavior:'smooth'})" aria-label="Get started with SoftSkillAI">Get Started</button>
+    </div>
+  </section>
+
+  <section id="features" class="section" aria-labelledby="features-title">
+    <h2 id="features-title" tabindex="0" style="text-align:center; color:#1e90ff;">Key Features</h2>
+    <div class="features" role="list">
+      <article class="feature-item" role="listitem" tabindex="0" aria-label="Personalized AI Coaching Feature">
+        <h3>Personalized AI Coaching</h3>
+        <p>Tailored coaching designed to fit your unique development needs.</p>
+      </article>
+      <article class="feature-item" role="listitem" tabindex="0" aria-label="Real-Time Feedback Feature">
+        <h3>Real-time Feedback</h3>
+        <p>Instant actionable insights that help you improve on the spot.</p>
+      </article>
+      <article class="feature-item" role="listitem" tabindex="0" aria-label="Progress Tracking Feature">
+        <h3>Progress Visualization</h3>
+        <p>Track your skill development journey with intuitive dashboards.</p>
+      </article>
+      <article class="feature-item" role="listitem" tabindex="0" aria-label="Multi-Device Access Feature">
+        <h3>Anytime, Anywhere Access</h3>
+        <p>Seamless multi-device support lets you learn on your schedule.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="demo" class="section" aria-label="AI coaching video demo">
+    <h2 tabindex="0" style="text-align:center; color:#1e90ff;">See AI Coaching in Action</h2>
+    <div class="video-demo" role="region" aria-label="Demo video of AI-powered coaching">
+      <video controls width="700" preload="metadata" aria-describedby="video-desc">
+        <source src="https://cdn.videvo.net/videvo_files/video/free/2019-10/small_watermarked/191001_03_Corporate01_4k_004_preview.webm" type="video/webm" />
+        <source src="https://cdn.videvo.net/videvo_files/video/free/2019-10/small_watermarked/191001_03_Corporate01_4k_004_preview.mp4" type="video/mp4" />
+        Sorry, your browser does not support embedded videos.
+      </video>
+      <p id="video-desc" class="sr-only">Video showcasing real-time AI feedback on communication and teamwork scenarios.</p>
+    </div>
+  </section>
+
+  <section class="chart-container" aria-label="Financial projections interactive chart">
+    <h2 tabindex="0" style="text-align:center; color:#1e90ff;">Projected Financial Insights</h2>
+    <!-- Placeholder for interactive charts (would embed with JS chart lib e.g., Chart.js, D3.js) -->
+    <canvas id="financialChart" width="900" height="400" aria-label="Interactive chart showing projected revenue growth, profits and break-even points"></canvas>
+  </section>
+
+  <section id="testimonials" class="testimonials" aria-labelledby="testimonials-title">
+    <h2 id="testimonials-title" tabindex="0" style="text-align:center;">What Our Users Say</h2>
+    <blockquote class="testimonial-item" tabindex="0">
+      "SoftSkillAI transformed the way I approach communication at work. The AI feedback is clear and actionable!"
+      <footer class="testimonial-client">— Ananya, Marketing Associate</footer>
+    </blockquote>
+    <blockquote class="testimonial-item" tabindex="0">
+      "The personalized coaching boosted my confidence and teamwork skills before my big promotion."
+      <footer class="testimonial-client">— Rohan, Software Engineer</footer>
+    </blockquote>
+  </section>
+
+  <section id="signup" class="cta-section" aria-label="Call to action with sign-up and demo scheduling">
+    <h2 tabindex="0">Ready to Elevate Your Soft Skills?</h2>
+    <div class="cta-btns">
+      <button class="btn-primary" onclick="alert('Sign-up form coming soon!')" aria-label="Get started now">Get Started</button>
+      <button class="btn-secondary" onclick="alert('Demo scheduling coming soon!')" aria-label="Schedule a demo">Schedule a Demo</button>
+      <button class="btn-secondary" onclick="document.getElementById('contact-form').scrollIntoView({behavior:'smooth'})" aria-label="Contact us for more information">Contact Us</button>
+    </div>
+  </section>
+
+  <section id="blog" class="blog-section" aria-label="Blog and resources focused on soft skills development">
+    <h2 tabindex="0">From Our Blog & Resources</h2>
+    <div class="blog-posts">
+      <article class="blog-post" tabindex="0" aria-label="Blog post: Top 5 Soft Skills for Career Success">
+        <h3>Top 5 Soft Skills for Career Success</h3>
+        <p>Discover the essential soft skills employers look for and how to develop them effectively.</p>
+      </article>
+      <article class="blog-post" tabindex="0" aria-label="Blog post: How AI is Revolutionizing Soft Skills Coaching">
+        <h3>How AI is Revolutionizing Soft Skills Coaching</h3>
+        <p>Learn about the latest AI technologies transforming personalized skill development.</p>
+      </article>
+      <article class="blog-post" tabindex="0" aria-label="Blog post: Building Confidence for Job Interviews">
+        <h3>Building Confidence for Job Interviews</h3>
+        <p>Tips and exercises powered by AI coaching to help you shine in your next interview.</p>
+      </article>
+      <article class="blog-post" tabindex="0" aria-label="Blog post: Teamwork and Leadership in the Digital Age">
+        <h3>Teamwork and Leadership in the Digital Age</h3>
+        <p>Explore how digital tools and AI coaching improve collaboration and leadership skills.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="contact" class="section" aria-label="Contact and lead capture form">
+    <h2 tabindex="0" style="color:#1e90ff;">Get in Touch</h2>
+    <form id="contact-form" style="max-width: 500px; margin: 0 auto;" aria-label="Contact form for inquiries and demo requests">
+      <label for="name" style="display:block; margin-bottom:6px;">Name</label>
+      <input type="text" id="name" name="name" aria-required="true" required style="width:100%; padding:10px; margin-bottom:18px; border-radius:6px; border: 1px solid #ccc;" />
+      
+      <label for="email" style="display:block; margin-bottom:6px;">Email</label>
+      <input type="email" id="email" name="email" aria-required="true" required style="width:100%; padding:10px; margin-bottom:18px; border-radius:6px; border: 1px solid #ccc;" />
+      
+      <label for="message" style="display:block; margin-bottom:6px;">Message</label>
+      <textarea id="message" name="message" rows="4" aria-required="true" required style="width:100%; padding:10px; margin-bottom:18px; border-radius:6px; border: 1px solid #ccc;"></textarea>
+      
+      <button type="submit" class="btn-primary" aria-label="Send message">Send</button>
+    </form>
+  </section>
+
+  <footer aria-label="Footer with copyright information">
+    &copy; 2025 SoftSkillAI. All rights reserved.
+  </footer>
+
+  <script>
+    // Example placeholder for interactive financial chart
+    const ctx = document.getElementById('financialChart').getContext('2d');
+    // This will be a placeholder pie chart with dummy data to be replaced with real financials
+    if (window.Chart) {
+      new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: ['Q1','Q2','Q3','Q4','Year 2','Year 3'],
+          datasets: [
+            {
+              label: 'Projected Revenue (in $K)',
+              data: [50, 120, 200, 300, 600, 900],
+              borderColor: '#1e90ff',
+              fill: false,
+              tension: 0.3,
+            },
+            {
+              label: 'Projected Net Profit (in $K)',
+              data: [0, 20, 70, 130, 280, 450],
+              borderColor: '#0a3d62',
+              fill: false,
+              tension: 0.3,
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          plugins: { legend: { position: 'top' } },
+          scales: {
+            y: { beginAtZero: true }
+          }
+        }
+      });
+    }
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</body>
+</html>
